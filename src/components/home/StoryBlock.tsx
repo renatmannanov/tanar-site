@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Placeholder from '@/components/Placeholder';
+import Image from 'next/image';
 
 export default function StoryBlock() {
   return (
@@ -8,12 +8,16 @@ export default function StoryBlock() {
       className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 lg:px-8"
     >
       <div className="grid items-center gap-12 lg:grid-cols-2">
-        {/* Image placeholder */}
-        <Placeholder
-          label="ХАН ТЕНГРИ"
-          gradient="from-amber-800 via-stone-700 to-slate-900"
-          aspect="portrait"
-        />
+        {/* Khan Tengri */}
+        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-stone-100">
+          <Image
+            src="/images/home/story-mountain.webp"
+            alt="Пик Хан-Тенгри на рассвете"
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
 
         {/* Text */}
         <div>

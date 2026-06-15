@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import Link from 'next/link';
 import { getPostBySlug, getAllPostSlugs, formatPostDate } from '@/lib/blog';
-import Placeholder from '@/components/Placeholder';
+import PostCover from '@/components/PostCover';
 import { mdxComponents } from '@/components/mdx-components';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -29,7 +29,7 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <article>
       <div className="w-full">
-        <Placeholder aspect="wide" label={post.title} gradient={post.gradient} />
+        <PostCover post={post} aspect="wide" sizes="100vw" priority />
       </div>
       <div className="max-w-3xl mx-auto px-6 py-12">
         <p className="text-sm text-stone-500 mb-4">

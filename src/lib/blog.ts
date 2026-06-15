@@ -9,6 +9,7 @@ export type BlogFrontmatter = {
   excerpt: string;
   gradient: string;
   author: string;
+  cover?: string;     // optional cover image path (public/), falls back to gradient
 };
 
 export type BlogPost = BlogFrontmatter & {
