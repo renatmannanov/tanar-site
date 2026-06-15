@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Placeholder from '@/components/Placeholder';
+import PostCover from '@/components/PostCover';
 import { formatPostDate, type BlogPost } from '@/lib/blog';
 
 export default function BlogCard({ post }: { post: BlogPost }) {
@@ -9,7 +9,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
       className="group transition-transform duration-300 hover:-translate-y-1"
       data-testid="blog-card"
     >
-      <Placeholder label={post.title} gradient={post.gradient} aspect="landscape" />
+      <PostCover post={post} aspect="landscape" />
       <p className="mt-3 text-xs text-stone-500/60">
         {formatPostDate(post.date)}
       </p>

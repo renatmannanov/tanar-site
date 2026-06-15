@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Placeholder from '@/components/Placeholder';
+import PostCover from '@/components/PostCover';
 import { getAllPosts, formatPostDate } from '@/lib/blog';
 
 export default function LatestPosts() {
@@ -14,11 +15,7 @@ export default function LatestPosts() {
         {posts.length > 0
           ? posts.map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`} className="group">
-                <Placeholder
-                  label={post.title}
-                  gradient={post.gradient}
-                  aspect="landscape"
-                />
+                <PostCover post={post} aspect="landscape" />
                 <p className="mt-3 text-xs text-stone-400">
                   {formatPostDate(post.date)}
                 </p>
