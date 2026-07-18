@@ -22,6 +22,10 @@ export default async function CatalogPage({ searchParams }: Props) {
   const filtered = await getStorefrontProductsByCategory(active);
   // One query for all cards' primary images (no N+1).
   const primaryImages = await primaryImagesFor(filtered);
+  // Products with photos first; stable sort keeps the DB order within each group.
+  const sorted = [...filtered].sort(
+    (a, b) => Number(primaryImages.has(b.id)) - Number(primaryImages.has(a.id)),
+  );
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -67,8 +71,8 @@ export default async function CatalogPage({ searchParams }: Props) {
         data-testid="catalog-grid"
         className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
       >
-        {filtered.length > 0 ? (
-          filtered.map((p) => (
+        {sorted.length > 0 ? (
+          sorted.map((p) => (
             <ProductCard key={p.slug} product={p} image={primaryImages.get(p.id)} />
           ))
         ) : (
